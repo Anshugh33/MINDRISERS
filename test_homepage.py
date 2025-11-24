@@ -9,7 +9,7 @@ from homepage import HomePage
 @pytest.fixture
 def driver():
     options = Options()
-    # optional: detach so the browser doesn't close immediately
+    #  browser doesn't close immediately
     options.add_experimental_option("detach", True)
 
     driver = webdriver.Chrome(
@@ -22,12 +22,12 @@ def driver():
 def test_open_and_click_services(driver):
     home = HomePage(driver)
     home.open_website("https://mindriserstech.com/")
-    time.sleep(3)  # wait for page to load (you can remove later)
+    time.sleep(3)  # wait
     
     home.click_services()
-    time.sleep(5)  # wait to see the Services page
+    time.sleep(5)  # wait 
 
-    # Optional: assert you are on the services page (URL or title)
+    # Optional: you are on the services page 
     assert "services" in driver.current_url.lower()
 
 
